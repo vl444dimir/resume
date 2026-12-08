@@ -124,7 +124,7 @@
             </ul>
           </div>
 
-          <div class="stack-tile stack-tile--short" style="transition-delay: 70ms;">
+          <div class="stack-tile" style="transition-delay: 70ms;">
             <h3 class="stack-tile__label">Mobile</h3>
             <ul class="stack-tile__list">
               <li>React Native</li>
@@ -149,7 +149,7 @@
             </ul>
           </div>
 
-          <div class="stack-tile stack-tile--stagger-offset" style="transition-delay: 210ms;">
+          <div class="stack-tile" style="transition-delay: 210ms;">
             <h3 class="stack-tile__label">Tools</h3>
             <ul class="stack-tile__list">
               <li>Git / GitHub</li>
