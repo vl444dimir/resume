@@ -1,48 +1,49 @@
 <template>
-  <div>
-    <div class="speed-lines">
-      <div v-for="n in 20" :key="n" class="speed-line" :style="{
-        left: `${(n - 1) * 5}%`,
-        transform: `rotate(${(n % 3 - 1) * 8}deg)`,
-        opacity: 0.05 + (n % 5) * 0.02,
-        height: `${70 + (n % 4) * 10}%`,
-        top: `${(n % 3) * 10}%`
-      }"></div>
-    </div>
+  <div id="home">
+    <header v-if="route.path !== '/'" class="hero" style="min-height: auto; padding-bottom: 24px;">
+      <div class="container">
+        <nav class="hero-nav" aria-label="Primary">
+          <NuxtLink to="/" class="brand-stamp">
+            <span>Vladimir</span>
+          </NuxtLink>
 
-    <span class="sfx" style="top:8%; left:5%; font-size:2.5rem;">SHING!</span>
-    <span class="sfx" style="bottom:15%; right:8%; font-size:3rem;">DOKUN</span>
-    <span class="sfx" style="top:40%; right:3%; font-size:2rem;">BAM</span>
-    <span class="sfx" style="bottom:30%; left:3%; font-size:1.8rem;">ZAWOO</span>
-
-    <nav class="nav-bar">
-      <div class="container nav-inner">
-        <NuxtLink to="/" class="nav-logo">VLADIMIR</NuxtLink>
-        <ul class="nav-links">
-          <li><NuxtLink to="/">Home</NuxtLink></li>
-          <li><NuxtLink to="/projects">Projects</NuxtLink></li>
-          <li><a href="https://github.com/vl444dimir" target="_blank" rel="noopener">GitHub</a></li>
-        </ul>
+          <div class="menu-wrap">
+            <button type="button" class="menu-tab" :aria-expanded="String(menuOpen)" aria-controls="menuDropdown" @click.stop="menuOpen = !menuOpen">
+              <span>Menu</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+            <div id="menuDropdown" class="menu-dropdown" :class="{ 'is-open': menuOpen }" role="menu">
+              <NuxtLink to="/" role="menuitem" @click="menuOpen = false">Home</NuxtLink>
+              <NuxtLink to="/projects" role="menuitem" @click="menuOpen = false">Projects</NuxtLink>
+              <a href="/resume/" role="menuitem" @click="menuOpen = false">Resume</a>
+              <a href="https://github.com/vl444dimir" target="_blank" rel="noopener noreferrer" role="menuitem" @click="menuOpen = false">GitHub</a>
+            </div>
+          </div>
+        </nav>
       </div>
-    </nav>
+    </header>
 
     <main>
       <slot />
     </main>
-
-    <NuxtLink v-if="route.path !== '/'" to="/" class="back-home-btn" aria-label="Back to home" title="Back to home">
-      ← HOME
-    </NuxtLink>
-
-    <footer>
-      <div class="container">
-        <div class="divider"></div>
-        <p>VLADIMIR &bull; FULL-STACK DEVELOPER &bull; 2026</p>
-      </div>
-    </footer>
   </div>
 </template>
 
 <script setup lang="ts">
 const route = useRoute()
+const menuOpen = ref(false)
+
+function onDocClick(e: MouseEvent) {
+  const target = e.target as HTMLElement | null
+  if (target && !target.closest('.menu-wrap')) {
+    menuOpen.value = false
+  }
+}
+
+onMounted(() => document.addEventListener('click', onDocClick))
+onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
 </script>

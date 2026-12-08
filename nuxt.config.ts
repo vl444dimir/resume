@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   nitro: {
     preset: 'static',
     prerender: {
-      routes: ['/', '/projects', '/projects/1', '/projects/2', '/projects/3', '/projects/5', '/projects/6', '/projects/7'],
+      routes: ['/', '/projects', '/projects/1', '/projects/2', '/projects/3', '/projects/5', '/projects/6', '/projects/7', '/projects/8'],
       ignore: ['/resume', '/resume/']
     }
   },
@@ -16,9 +16,9 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Bangers&family=JetBrains+Mono:wght@400;700&family=Literata:opsz,wght@7..72,400;7..72,700&display=swap' }
+        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap' }
       ]
     }
   },
-  css: ['~~/assets/css/manga.css']
+  css: ['~~/assets/css/main.css']
 })

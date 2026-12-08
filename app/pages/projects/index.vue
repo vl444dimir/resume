@@ -1,36 +1,44 @@
 <template>
-  <div class="page-section">
+  <section class="inner-band">
     <div class="container">
-      <NuxtLink to="/" class="btn btn-ghost" style="margin-bottom: 1.5rem; display: inline-block;">← HOME</NuxtLink>
+      <NuxtLink to="/" class="back-link">← Home</NuxtLink>
+      <h1 class="section-title">Projects</h1>
+      <p class="inner-sub">{{ sortedProjects.length }} projects — from agro monitoring to ML courses, GPS tracking to antifraud.</p>
 
-      <div class="manga-panel" style="max-width: 800px; margin-bottom: 3rem;">
-        <div class="impact-text" style="font-size: clamp(2rem, 4vw, 3rem);">
-          PROJECTS
-        </div>
-        <p style="margin-top: 0.75rem; max-width: 600px;">
-          6 projects &mdash; from agro monitoring to ML courses, GPS tracking to antifraud.
-        </p>
-      </div>
-
-      <div class="project-grid stagger">
-        <div v-for="project in sortedProjects" :key="project.id" class="project-card">
-          <div class="sticky-label">{{ project.role }}</div>
-          <h3 style="margin-top: 0.5rem;">
-            <span v-if="project.starred" class="star-icon">★</span>
-            {{ project.title }}
-          </h3>
-          <div class="project-meta">{{ project.subtitle }}</div>
-          <p style="font-size: 0.9rem; margin-bottom: 0.75rem;">{{ project.description }}</p>
-          <div class="stack-tags">
-            <span v-for="tech in project.stack" :key="tech" class="tech-tag">{{ tech }}</span>
+      <div class="projects-grid">
+        <NuxtLink
+          v-for="(project, i) in sortedProjects"
+          :key="project.id"
+          :to="`/projects/${project.id}`"
+          class="project-card is-visible"
+          :class="{ 'project-card--right': i % 2 === 1 }"
+        >
+          <div class="project-card__inner">
+            <div class="project-card__head">
+              <div class="project-card__meta">
+                <span class="project-card__panel-num">
+                  {{ String(i + 1).padStart(2, '0') }}
+                  <template v-if="project.privateRepo"> · NDA</template>
+                  <template v-else-if="project.demoUrl"> · PUBLIC · LIVE</template>
+                </span>
+                <span class="project-card__role">{{ project.role }}</span>
+                <span v-if="project.award" class="project-card__role" style="color: var(--black); font-weight: 700;">{{ project.award }}</span>
+              </div>
+              <span class="plus-square" aria-hidden="true"><span>+</span></span>
+            </div>
+            <h3 class="project-card__title"><span v-if="project.starred" class="project-star" aria-label="Featured">★</span>{{ project.title }} - {{ project.subtitle }}</h3>
+            <p class="project-card__desc">{{ project.description }}</p>
+            <div class="project-card__footer">
+              <div class="project-tags">
+                <span v-for="tech in project.stack" :key="tech" class="project-tag">{{ tech }}</span>
+              </div>
+              <span class="project-details-link">Details →</span>
+            </div>
           </div>
-          <NuxtLink :to="`/projects/${project.id}`" class="btn btn-ghost" style="margin-top: 1rem; font-size: 0.8rem;">
-            DETAILS →
-          </NuxtLink>
-        </div>
+        </NuxtLink>
       </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <script setup lang="ts">

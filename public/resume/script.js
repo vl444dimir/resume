@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!resume) return;
 
   const sections = resume.querySelectorAll('.section');
-  const divider = resume.querySelectorAll('.divider');
+  const dividers = resume.querySelectorAll('.divider');
 
   const observer = new IntersectionObserver(
     (entries) => {

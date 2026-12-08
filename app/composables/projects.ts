@@ -8,17 +8,23 @@ export interface Project {
   features: string[]
   role: string
   image?: string
+  images?: string[]
   imageLabel?: string
   pdf?: string
   starred?: boolean
+  privateRepo?: boolean
+  demoUrl?: string
+  award?: string
 }
 
 export function getSortedProjects(): Project[] {
+  const priority = [1, 2, 8, 5]
   return [...projects].sort((a, b) => {
-    if (a.id === 5) return -1
-    if (b.id === 5) return 1
-    if (a.starred && !b.starred) return -1
-    if (!a.starred && b.starred) return 1
+    const ia = priority.indexOf(a.id)
+    const ib = priority.indexOf(b.id)
+    if (ia !== -1 && ib !== -1) return ia - ib
+    if (ia !== -1) return -1
+    if (ib !== -1) return 1
     return a.id - b.id
   })
 }
@@ -41,27 +47,34 @@ export const projects: Project[] = [
       'Dual API: real Spring Boot backend + mock json-server',
       'Docker Compose with Nginx production config'
     ],
-    role: 'Frontend developer'
+    role: 'Frontend developer',
+    images: ['/images/dalainfo-map.jpg', '/images/dalainfo-dashboard.jpg', '/images/dalainfo-docs.jpg'],
+    imageLabel: 'SCREENSHOTS',
+    starred: true,
+    privateRepo: true
   },
   {
     id: 2,
-    title: 'SafeMektep',
+    title: 'SafeMektep (Senim Safe)',
     subtitle: 'School GPS Tracking System',
     repo: 'TimQRB/trackerschool',
-    description: 'Real-time GPS tracking system for schoolchildren using HC02 wearable bracelets. Web dashboard for schools and admin, mobile app for parents.',
-    stack: ['React 18', 'TypeScript', 'React Native (Expo)', 'Python 3.12', 'FastAPI', 'PostgreSQL 16 + PostGIS', 'Redis', 'Docker', 'JWT'],
+    description: 'Real-time GPS tracking system for schoolchildren using HC02 wearable bracelets and Tumar cards. Web dashboard for schools and admin, plus standalone Senim Safe mobile app (Expo 57 / React Native 0.86) for parents.',
+    stack: ['React 18', 'TypeScript', 'React Native (Expo 57)', 'Python 3.12', 'FastAPI', 'PostgreSQL 16 + PostGIS', 'Redis', 'Docker', 'JWT'],
     features: [
       'Real-time tracking on Leaflet map with WebSocket via Redis Pub/Sub',
-      'TCP Gateway handling binary protocol from HC02 trackers',
-      'Geofencing with PostGIS point-in-polygon detection',
-      'SOS alerts, heart rate, SpO2, step tracking from wearables',
+      'TCP Gateway handling binary protocol from HC02 trackers and Tumar cards',
+      'Geofencing with PostGIS point-in-polygon detection and child places',
+      'SOS alerts with coordinates/address, 112 emergency dialer, heart rate, SpO2, step tracking',
       'AT Command Web Terminal for serial/USB tracker config',
       'Batch device commands (lesson mode, GPS interval, SMS)',
-      'Attendance logging, FCM push notifications, health records',
-      'Parent mobile app (Expo) + school admin panel'
+      'Moderated catalog of children\'s organizations with map, search, and reviews',
+      'Parent mobile app (Senim Safe v1.0.14) + school admin panel'
     ],
     role: 'Full-stack developer (frontend + gateway + backend)',
-    starred: true
+    image: '/images/senimsafe.png',
+    imageLabel: 'WEB DASHBOARD',
+    starred: true,
+    privateRepo: true
   },
   {
     id: 3,
@@ -81,7 +94,9 @@ export const projects: Project[] = [
       'Alembic database migrations'
     ],
     role: 'Full-stack developer (frontend + backend)',
-    starred: true
+    image: '/images/jailtracker.png',
+    imageLabel: 'MONITORING PANEL',
+    privateRepo: true
   },
   {
     id: 5,
@@ -102,7 +117,9 @@ export const projects: Project[] = [
     image: '/images/cybersheid.jpg',
     imageLabel: 'HACKATHON VICTORY',
     pdf: '/images/agro67-pitch.pdf',
-    starred: true
+    starred: true,
+    privateRepo: true,
+    award: '1st Place · CyberShield Hackathon 2026'
   },
   {
     id: 6,
@@ -121,7 +138,7 @@ export const projects: Project[] = [
     ],
     role: 'Frontend + backend developer',
     image: '/images/partners.png',
-    starred: true
+    privateRepo: true
   },
   {
     id: 7,
@@ -142,6 +159,29 @@ export const projects: Project[] = [
     ],
     role: 'Frontend developer + backend bug fixes',
     image: '/images/kucourse.png',
-    starred: true
+    privateRepo: true
+  },
+  {
+    id: 8,
+    title: 'Raduga OEE',
+    subtitle: 'Manufacturing OEE Analytics',
+    award: '1st Place · AI Industry Hackathon by SKO Hub',
+    repo: 'MaximushkaBed/raduga-oee',
+    privateRepo: false,
+    starred: true,
+    demoUrl: 'https://raduga.aican.cloud',
+    description: 'Web platform for manufacturing OEE analytics (case by PO Raduga / Arida) that won 1st place at AI Industry Hackathon by SKO Hub. Imports machine CSV telemetry, computes A/P/Q/OEE loss balance, detects hidden slowdowns, and classifies downtime causes using local ML.',
+    stack: ['React 19', 'TypeScript', 'Vite', 'Python 3.13', 'FastAPI', 'SQLAlchemy 2', 'PostgreSQL', 'Alembic', 'Local ML (k-means, Naive Bayes)', 'Pytest', 'Vitest', 'Playwright', 'GitHub Actions'],
+    features: [
+      '1st place winner at AI Industry Hackathon by SKO Hub (PO Raduga / Arida case)',
+      'Full A/P/Q/OEE loss balance calculation (plan vs. actual, downtime, slow cycles, scrap) with what-if slowdown simulation',
+      'Offline-capable local ML: k-means cycle-mode clustering and Naive Bayes downtime cause classifier with evidence trace',
+      'Role-based shift workflows for operators, foremen, and managers with versioned cause decisions and interactive tutorials',
+      '447 backend tests (Pytest), 1,112 UI tests (Vitest), 58 Playwright E2E browser scenarios, and GitHub Actions CI/CD',
+      'Live production demo deployed at raduga.aican.cloud'
+    ],
+    role: 'Full-stack developer',
+    image: '/images/raduga-oee.png',
+    imageLabel: 'SHIFT ANALYTICS'
   }
 ]
